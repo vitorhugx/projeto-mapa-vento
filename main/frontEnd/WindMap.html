@@ -14,6 +14,7 @@
   <!-- Plugin de mapa de calor -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
 
+
   <style>
     :root{
       --bg: #f4f7fb;
@@ -397,7 +398,10 @@
       <h1>WindMap</h1>
       <p>Dados em tempo real das Estações Climáticas</p>
     </div>
-    <button id="toggleFilters" class="header-filter-btn">Filtros ▶</button>
+    <div style="display:flex; flex-direction:column; gap:6px; margin-left:auto; flex-shrink:0; width:120px;">
+      <a href="../windLog/WindLog.html" target="_blank" class="header-filter-btn" style="text-decoration:none; text-align:center; display:block; box-sizing:border-box; width:100%;">📈 Histórico</a>
+      <button id="toggleFilters" class="header-filter-btn" style="width:100%;">Filtros ▶</button>
+    </div>
   </header>
 
   <main style="flex:1; position:relative;">
@@ -541,6 +545,7 @@
     function getRadius(v){
       return Math.max(6, Math.min(12, 6 + v * 0.5));
     }
+
 
     // ===== Sistema de partículas =====
     // Pequenos pontos animados que saem de cada estação na direção do vento.
