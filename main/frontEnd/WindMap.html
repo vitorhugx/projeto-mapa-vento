@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
   <!-- Plugin de mapa de calor -->
-  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
 
   <style>
     :root{
@@ -522,7 +522,8 @@
     // ===== Níveis de alerta CENAD/INMET (vento) =====
     // Faixas convertidas de Km/h para m/s (÷ 3.6)
     const ALERT_LEVELS = [
-      { name: 'Normal',           min: -Infinity, max: 11.1,    color: '#2e7d32', bg: '#f1f8f1', label: 'Sem alerta' },
+      { name: 'Brisa',            min: -Infinity, max: 5.56,    color: '#81c784', bg: '#f1f8f1', label: '< 20 Km/h' },
+      { name: 'Normal',           min: 5.56,      max: 11.1,    color: '#2e7d32', bg: '#e8f5e9', label: '20–40 Km/h' },
       { name: 'Perigo Potencial', min: 11.1,      max: 16.7,    color: '#f9a825', bg: '#fffde7', label: '40–60 Km/h' },
       { name: 'Perigo',           min: 16.7,      max: 27.8,    color: '#e65100', bg: '#fff3e0', label: '61–99 Km/h' },
       { name: 'Grande Perigo',    min: 27.8,      max: Infinity, color: '#b71c1c', bg: '#ffebee', label: '≥ 100 Km/h' }
@@ -1098,8 +1099,8 @@
     };
     legenda.addTo(map);
 
-    const FAIXAS_MS  = ['< 11.1 m/s', '11.1–16.7 m/s', '16.7–27.8 m/s', '≥ 27.8 m/s'];
-    const FAIXAS_KMH = ['< 40 km/h',  '40–60 km/h',    '61–100 km/h',   '≥ 100 km/h'];
+    const FAIXAS_MS  = ['< 5.56 m/s', '5.56–11.1 m/s', '11.1–16.7 m/s', '16.7–27.8 m/s', '≥ 27.8 m/s'];
+    const FAIXAS_KMH = ['< 20 km/h',  '20–40 km/h',   '40–60 km/h',    '61–100 km/h',   '≥ 100 km/h'];
 
     function updateLegendUnit() {
       const spans = document.querySelectorAll('.legend-faixa');
